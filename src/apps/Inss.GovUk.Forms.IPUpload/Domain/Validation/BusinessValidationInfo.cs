@@ -31,16 +31,16 @@ public static class BusinessValidationInfo
         Hint = "Enter up to 100 characters"
     };
     
-    public static ValidationInfo InvalidCompanyNumberLength() => new()
+    public static ValidationInfo InvalidCompanyNumberFormat() => new()
     {
-        Key = nameof(InvalidCompanyNumberLength),
+        Key = nameof(InvalidCompanyNumberFormat),
         Category = "Business",
         Property = "Company number",
-        SingularErrorPattern = "1 company number is the wrong length",
-        PluralErrorPattern = "[COUNT] company numbers are the wrong length",
-        Hint = "Enter up to 12 characters"
+        SingularErrorPattern = "1 company number is in the wrong format",
+        PluralErrorPattern = "[COUNT] company numbers are in the wrong format",
+        Hint = "Enter up to 9 alphanumeric characters"
     };
-    
+
     public static ValidationInfo InvalidSICLength() => new()
     {
         Key = nameof(InvalidSICLength),

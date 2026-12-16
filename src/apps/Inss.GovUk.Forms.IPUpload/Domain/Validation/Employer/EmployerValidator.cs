@@ -27,12 +27,12 @@ public abstract partial class EmployerValidator : BaseValidator
     
     protected static void ValidateCompanyNumber(ValidatorContext context, string companyNumber)
     {
-        if (!string.IsNullOrEmpty(companyNumber) && companyNumber.Length > 12)
+        if (!string.IsNullOrEmpty(companyNumber) && !CompanyNumberRegex().IsMatch(companyNumber))
         {
-            context.AddError(BusinessValidationInfo.InvalidCompanyNumberLength(), companyNumber);
+            context.AddError(BusinessValidationInfo.InvalidCompanyNumberFormat(), companyNumber);
         } 
     }
-    
+
     protected static void ValidateSICCode(ValidatorContext context, string sicCode)
     {
         if (!string.IsNullOrEmpty(sicCode) && sicCode.Length > 255)
@@ -287,7 +287,10 @@ public abstract partial class EmployerValidator : BaseValidator
     
     [GeneratedRegex(ValidationInfo.NinoFormat)]
     private static partial Regex NinoFormatRegex();
-    
+
     [GeneratedRegex(ValidationInfo.PercentFormat)]
     private static partial Regex PercentRegex();
+
+    [GeneratedRegex(ValidationInfo.CompanyNumberFormat)]
+    private static partial Regex CompanyNumberRegex();
 }

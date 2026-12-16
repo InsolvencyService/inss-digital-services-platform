@@ -56,16 +56,47 @@ public class EmployerApiValidatorTests
         EmployerApiHelper.AssertError(context.Errors, BusinessValidationInfo.InvalidBusinessNameLength());
     }
     
-    [Fact]
-    public void InvalidCompanyNumber_ValidateAsync_ReturnsError()
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("A")]
+    [InlineData("123456789")]
+    [InlineData("ABCDEFGHI")]
+    [InlineData("abcdefghi")]
+    [InlineData("Ab12Cd345")]
+    public void ValidCompanyNumber_Validate_DoesNotReturnCompanyNumberError(string? companyNumber)
     {
-        _model.CompanyNumber = new string('X', 13);
-        
+        _model.CompanyNumber = companyNumber;
+
         ValidatorContext context = _validator.Validate(_employerDetails);
 
-        EmployerApiHelper.AssertError(context.Errors, BusinessValidationInfo.InvalidCompanyNumberLength());
+        Assert.DoesNotContain(context.Errors, error => error.Info.Category == "Business" && error.Info.Property == "Company number");
     }
-    
+
+    [Theory]
+    [InlineData("1234567890")]
+    [InlineData("123456789012")]
+    [InlineData("ABC-123")]
+    [InlineData("ABC 123")]
+    [InlineData(" ABC")]
+    [InlineData("ABC ")]
+    [InlineData("ABC\n")]
+    [InlineData("\u00e9ABC")]
+    [InlineData("\u0661ABC")]
+    [InlineData("123456789-")]
+    public void InvalidCompanyNumber_Validate_ReturnsFormatError(string companyNumber)
+    {
+        _model.CompanyNumber = companyNumber;
+
+        ValidatorContext context = _validator.Validate(_employerDetails);
+
+        Error error = Assert.Single(context.Errors, error => error.Info.Category == "Business" && error.Info.Property == "Company number");
+        Assert.Equal(nameof(BusinessValidationInfo.InvalidCompanyNumberFormat), error.Info.Key);
+        Assert.Equal("1 company number is in the wrong format", error.Info.SingularErrorPattern);
+        Assert.Equal("[COUNT] company numbers are in the wrong format", error.Info.PluralErrorPattern);
+        Assert.Equal("Enter up to 9 letters and numbers only", error.Info.Hint);
+    }
+
     [Fact]
     public void InvalidNatureOfBusiness_ValidateAsync_ReturnsError()
     {
