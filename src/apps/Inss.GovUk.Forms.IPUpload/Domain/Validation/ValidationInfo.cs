@@ -9,9 +9,10 @@ public sealed class ValidationInfo
     internal const string HolidayFormat = @"^\d+(\.\d{1})?0*$";
     internal const string HolidayOwedFormat = @"^\d+(\.\d{1,2})?0*$";
     internal const string PercentFormat = @"^\d+(\.\d{1,2})?0*$";
-    
+    internal const string CompanyNumberFormat = @"\A[A-Za-z0-9]{1,9}\z";
+
     public string Key { get; init; }
-    
+
     public string Category { get; init; }
     
     public string Property { get; init; }
