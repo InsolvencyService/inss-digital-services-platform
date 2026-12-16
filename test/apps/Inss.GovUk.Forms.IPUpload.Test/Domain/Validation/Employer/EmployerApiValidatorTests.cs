@@ -94,7 +94,7 @@ public class EmployerApiValidatorTests
         Assert.Equal(nameof(BusinessValidationInfo.InvalidCompanyNumberFormat), error.Info.Key);
         Assert.Equal("1 company number is in the wrong format", error.Info.SingularErrorPattern);
         Assert.Equal("[COUNT] company numbers are in the wrong format", error.Info.PluralErrorPattern);
-        Assert.Equal("Enter up to 9 letters and numbers only", error.Info.Hint);
+        Assert.Equal("Enter up to 9 alphanumeric characters", error.Info.Hint);
     }
 
     [Fact]
